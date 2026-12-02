@@ -108,3 +108,8 @@ def analyze(values: str):
         "minimum": min(x),
         "maximum": max(x)
     }
+
+@app.get("/.well-known/402index-verify.txt", include_in_schema=False)
+def verify_402index():
+    from fastapi.responses import PlainTextResponse
+    return PlainTextResponse("84a26ab6f443eeea10a9290fd57cbaf445b8477a564abb8bbf0fe35631221302")
